@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/todo.css' %}">
+</head>
+<body>
+<h1>Tasks</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Task</button>
+</form>
+
+<table class="task-table">
+    <tr>
+        <th>N</th>
+        <th>Tasklar</th>
+        <th>Tahrirlash</th>
+        <th>Bajarildi</th>
+    </tr>
+    {% for i in tasks %}
+    <tr>
+        <td class="number">{{forloop.counter}}</td>
+        <td class="task">{{ i.title }}</td>
+        <td><a href="{% url 'edit_task' i.pk %}">Edit</a>|<a href="{% url 'delete_task' i.pk %}">Delete</a></td>
+        <td class="status"><input type="checkbox"></td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

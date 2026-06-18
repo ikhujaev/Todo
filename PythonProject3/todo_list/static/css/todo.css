@@ -1,0 +1,183 @@
+        .active {
+            background-color: #b6f5b6;
+        }
+        tr:has(input[type="checkbox"]:checked) .task{
+    text-decoration:line-through;
+}
+/* todo.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+    color: #2d3748;
+    min-height: 100vh;
+    padding: 30px 20px;
+    line-height: 1.6;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #2c5282;
+    margin-bottom: 2rem;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+/* Form styling */
+form {
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+form p {
+    margin-bottom: 1.4rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+form input[type="text"],
+form input[type="text"]:focus {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+form input[type="text"]:focus {
+    border-color: #4299e1;
+    box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    background: #3182ce;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 6px rgba(50, 138, 241, 0.2);
+}
+
+form button:hover {
+    background: #2b6cb0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(50, 138, 241, 0.3);
+}
+
+form button:active {
+    transform: translateY(0);
+}
+
+/* Table */
+.task-table {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-collapse: collapse;
+}
+
+.task-table th {
+    background: #2c5282;
+    color: white;
+    padding: 14px 16px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.task-table th:first-child {
+    width: 60px;
+    text-align: center;
+}
+
+.task-table td {
+    padding: 16px;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+}
+
+.task-table tr:last-child td {
+    border-bottom: none;
+}
+
+.task-table tr:hover {
+    background: #f7fafc;
+    transition: background 0.15s;
+}
+
+/* Task number */
+.number {
+    text-align: center;
+    font-weight: 600;
+    color: #718096;
+}
+
+/* Task text */
+.task {
+    font-weight: 500;
+    color: #2d3748;
+}
+
+/* Checkbox */
+.status {
+    text-align: center;
+}
+
+.status input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: #38a169;
+    cursor: pointer;
+    transform: scale(1.2);
+}
+
+/* Checked task style (JavaScript bilan qo‘shilishi mumkin) */
+.task-table tr.completed .task {
+    text-decoration: line-through;
+    color: #718096;
+    opacity: 0.75;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    form {
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+
+    .task-table th,
+    .task-table td {
+        padding: 12px 10px;
+    }
+}
